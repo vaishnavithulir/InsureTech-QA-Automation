@@ -1,0 +1,13 @@
+{
+  "id": "insuretech-local-env",
+  "name": "InsureTech Local Environment",
+  "values": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:3000", "enabled": true },
+    { "key": "customerToken", "value": "", "enabled": true },
+    { "key": "adminToken", "value": "", "enabled": true },
+    { "key": "policyId", "value": "1", "enabled": true },
+    { "key": "claimId", "value": "1", "enabled": true },
+    { "key": "paymentId", "value": "1", "enabled": true }
+  ],
+  "_postman_variable_scope": "environment"
+}

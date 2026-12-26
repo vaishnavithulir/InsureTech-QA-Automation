@@ -1,0 +1,24 @@
+Scenario ID,Category,Scenario,Expected Behaviour
+SCN_001,Important,Register with valid customer information,Customer account is created and can log in
+SCN_002,Important,Reject duplicate email registration,Duplicate email is blocked with 409 error
+SCN_003,Important,Prevent login with incorrect password,Authentication fails with 401 error
+SCN_004,Important,Display available insurance policies,Active catalog policies are listed
+SCN_005,Important,Calculate premium for different policy options,Calculated premium reflects age, duration, coverage, and risk
+SCN_006,Important,Reject invalid policy selections,Invalid or inactive policy ID returns 400/404
+SCN_007,Important,Submit a claim for an active policy,Claim is created with SUBMITTED status
+SCN_008,Important,Reject a claim for an expired policy,Claim is rejected with 400 error
+SCN_009,Important,Validate required claim documents,Valid file types upload; invalid types are rejected
+SCN_010,Important,Prevent duplicate claim submissions,Duplicate claim returns 409 Conflict
+SCN_011,Important,Verify payment success and failure,Both SUCCESS and FAILED payment paths are recorded
+SCN_012,Important,Verify refund status,Original payment becomes REFUNDED and REFUND record is created
+SCN_013,Important,Prevent unauthorised access to admin functions,Customer role receives 403 Forbidden on /api/admin/*
+E2E_001,End-to-End,Customer registration to login,Valid customer can register and log in
+E2E_002,End-to-End,Login to policy selection,Customer can view and select catalog policies
+E2E_003,End-to-End,Policy to premium calculation,Correct premium is calculated and displayed
+E2E_004,End-to-End,Premium to policy purchase,Policy is created and visible to customer and admin
+E2E_005,End-to-End,Active policy to claim,Claim can be submitted on active policy
+E2E_006,End-to-End,Claim to document upload,Valid documents are attached to claim
+E2E_007,End-to-End,Claim approval to payment,Admin approval settles claim and creates settlement payment
+E2E_008,End-to-End,Failed payment to retry,Retry updates FAILED payment to SUCCESS and activates policy
+E2E_009,End-to-End,Expired policy to claim,Invalid claim on expired policy is rejected
+E2E_010,End-to-End,Duplicate claim submission,Duplicate claim is prevented

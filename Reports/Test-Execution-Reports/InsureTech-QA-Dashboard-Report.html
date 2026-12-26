@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InsureTech QA — Jira-Style Executive Report</title>
+  <style>
+    :root {
+      --jira-navy: #0747a6;
+      --jira-blue: #0052cc;
+      --jira-bg: #f4f5f7;
+      --card-bg: #ffffff;
+      --border: #dfe1e6;
+      --text: #172b4d;
+      --muted: #5e6c84;
+      --green: #00875a;
+      --amber: #ff991f;
+      --red: #de350b;
+      --teal: #00a3bf;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--jira-bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .topbar {
+      background: var(--jira-navy);
+      color: #ffffff;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-weight: 600;
+    }
+    .topbar-logo {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .topbar-nav {
+      font-size: 12px;
+      color: #deebff;
+      display: flex;
+      gap: 14px;
+    }
+    .page-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .page-header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .header-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .btn-print {
+      background: var(--jira-blue);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .dashboard-grid {
+      max-width: 1320px;
+      margin: 18px auto 32px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .gadget {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(9, 30, 66, 0.08);
+    }
+    .gadget-header {
+      background: var(--jira-blue);
+      color: #ffffff;
+      padding: 8px 12px;
+      font-weight: 600;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .gadget-body {
+      padding: 14px;
+    }
+    .chart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .legend {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      min-width: 190px;
+    }
+    .legend li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 1px solid #f4f5f7;
+      font-size: 12px;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 7px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: #fafbfc;
+    }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pill-todo { background: #deebff; color: #0747a6; }
+    .pill-pass { background: #e3fcef; color: #006644; }
+    .pill-high { background: #ffebe6; color: #bf2600; }
+    .pill-med { background: #fffae6; color: #974f0c; }
+    .pill-low { background: #f4f5f7; color: #42526e; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 145px 1fr 48px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      font-size: 12px;
+    }
+    .bar-track {
+      background: #ebecf0;
+      height: 10px;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--jira-blue);
+      border-radius: 5px;
+    }
+    @media print {
+      .btn-print { display: none; }
+      body { background: #ffffff; }
+      .dashboard-grid { max-width: 100%; margin: 10px 0; }
+    }
+    @media (max-width: 900px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-logo">Jira · InsureTech QA</span>
+      <nav class="topbar-nav">
+        <span>Dashboards</span>
+        <span>Project: KAN</span>
+        <span>Filter: InsureTech Bugs</span>
+      </nav>
+    </div>
+    <span style="font-size:12px;color:#deebff;">Cycle 1 · 2026-12-26</span>
+  </header>
+
+  <div class="page-header">
+    <div>
+      <h1>InsureTech QA Bug &amp; Execution Follow-Up</h1>
+      <div class="header-meta">50 Test Cases Executed · 3 Jira Defects Logged</div>
+    </div>
+    <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <main class="dashboard-grid">
+    <!-- GADGET 1: DONUT CHART - DEFECTS BY SEVERITY -->
+    <section class="gadget">
+      <div class="gadget-header">
+        <span>Defects by Severity (InsureTech Bugs)</span>
+        <span>3 Issues</span>
+      </div>
+      <div class="gadget-body">
+        <div class="chart-row">
+          <svg width="165" height="165" viewBox="0 0 42 42" aria-label="Defects by Severity Donut">
+            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#ebecf0" stroke-width="6"></circle>
+            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#de350b" stroke-width="6"
+              stroke-dasharray="33.3 66.7" stroke-dashoffset="25"></circle>
+            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#ff991f" stroke-width="6"
+              stroke-dasharray="33.3 66.7" stroke-dashoffset="-8.3"></circle>
+            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#0052cc" stroke-width="6"
+              stroke-dasharray="33.4 66.6" stroke-dashoffset="-41.6"></circle>
+            <text x="21" y="20" text-anchor="middle" font-size="6" font-weight="700" fill="#172b4d">3</text>
+            <text x="21" y="25" text-anchor="middle" font-size="3" fill="#5e6c84">OPEN</text>
+          </svg>
+          <ul class="legend">
+            <li><span><span class="dot" style="background:#de350b"></span>High (KAN-4)</span><strong>1 (33%)</strong></li>
+            <li><span><span class="dot" style="background:#ff991f"></span>Medium (KAN-5)</span><strong>1 (33%)</strong></li>
+            <li><span><span class="dot" style="background:#0052cc"></span>Low (KAN-6)</span><strong>1 (33%)</strong></li>
+            <li><span>Status: To Do</span><strong>3 (100%)</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- GADGET 2: TWO DIMENSIONAL FILTER STATISTICS -->
+    <section class="gadget">
+      <div class="gadget-header">
+        <span>Two Dimensional Statistics: Module vs Status</span>
+        <span>KAN</span>
+      </div>
+      <div class="gadget-body">
+        <table>
+          <thead>
+            <tr>
+              <th>Module</th>
+              <th class="num">To Do</th>
+              <th class="num">In Progress</th>
+              <th class="num">Done</th>
+              <th class="num">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Claims Management</td>
+              <td class="num">1</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td class="num"><strong>1</strong></td>
+            </tr>
+            <tr>
+              <td>User Management</td>
+              <td class="num">1</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td class="num"><strong>1</strong></td>
+            </tr>
+            <tr>
+              <td>Premium Calculation</td>
+              <td class="num">1</td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+              <td class="num"><strong>1</strong></td>
+            </tr>
+            <tr style="background:#fafbfc;">
+              <td><strong>Total</strong></td>
+              <td class="num"><strong>3</strong></td>
+              <td class="num"><strong>0</strong></td>
+              <td class="num"><strong>0</strong></td>
+              <td class="num"><strong>3</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- GADGET 3: FILTER RESULTS -->
+    <section class="gadget">
+      <div class="gadget-header">
+        <span>Filter Results: InsureTech Bugs</span>
+        <span>1–3 of 3</span>
+      </div>
+      <div class="gadget-body">
+        <table>
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Summary</th>
+              <th>Module</th>
+              <th>Severity</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>KAN-4</strong></td>
+              <td>Future incident date is accepted during claim submission</td>
+              <td>Claims</td>
+              <td><span class="pill pill-high">HIGH</span></td>
+              <td><span class="pill pill-todo">TO DO</span></td>
+            </tr>
+            <tr>
+              <td><strong>KAN-5</strong></td>
+              <td>Invalid phone number format is accepted without validation</td>
+              <td>Auth</td>
+              <td><span class="pill pill-med">MEDIUM</span></td>
+              <td><span class="pill pill-todo">TO DO</span></td>
+            </tr>
+            <tr>
+              <td><strong>KAN-6</strong></td>
+              <td>Decimal age values are accepted instead of whole numbers</td>
+              <td>Premium</td>
+              <td><span class="pill pill-low">LOW</span></td>
+              <td><span class="pill pill-todo">TO DO</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- GADGET 4: TEST COVERAGE PER MODULE (HORIZONTAL BARS) -->
+    <section class="gadget">
+      <div class="gadget-header">
+        <span>Test Cases Executed per Module</span>
+        <span>50 Cases</span>
+      </div>
+      <div class="gadget-body">
+        <div class="bar-row"><span>Claims Management</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><strong>10</strong></div>
+        <div class="bar-row"><span>Registration &amp; Login</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><strong>8</strong></div>
+        <div class="bar-row"><span>Policy Management</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><strong>8</strong></div>
+        <div class="bar-row"><span>Premium Calculation</span><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div><strong>7</strong></div>
+        <div class="bar-row"><span>Payment &amp; Refund</span><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div><strong>7</strong></div>
+        <div class="bar-row"><span>Document Upload</span><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><strong>5</strong></div>
+        <div class="bar-row"><span>Admin Dashboard</span><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><strong>5</strong></div>
+      </div>
+    </section>
+
+    <!-- GADGET 5: EXECUTION PASS RATE PIE -->
+    <section class="gadget">
+      <div class="gadget-header">
+        <span>API &amp; Functional Execution Statistics</span>
+        <span>TC_001–TC_050</span>
+      </div>
+      <div class="gadget-body">
+        <div class="chart-row">
+          <svg width="165" height="165" viewBox="0 0 42 42" aria-label="Execution Pass Rate">
+            <circle cx="21" cy="21" r="15.915" fill="#00875a"></circle>
+            <text x="21" y="20" text-anchor="middle" font-size="6.5" font-weight="700" fill="#ffffff">100%</text>
+            <text x="21" y="25.5" text-anchor="middle" font-size="3" fill="#e3fcef">50 PASSED</text>
+          </svg>
+          <ul class="legend">
+            <li><span><span class="dot" style="background:#00875a"></span>Passed (API / DB)</span><strong>50 (100%)</strong></li>
+            <li><span><span class="dot" style="background:#de350b"></span>Failed</span><strong>0 (0%)</strong></li>
+            <li><span>Postman Collection</span><strong>18 Requests</strong></li>
+            <li><span>SQL Validation Queries</span><strong>10 Queries</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- GADGET 6: MODULE EXECUTION & DEFECT MATRIX -->
+    <section class="gadget">
+      <div class="gadget-header">
+        <span>Module Execution &amp; Defect Summary</span>
+        <span>Cycle 1</span>
+      </div>
+      <div class="gadget-body">
+        <table>
+          <thead>
+            <tr>
+              <th>Module</th>
+              <th class="num">Executed</th>
+              <th class="num">Passed</th>
+              <th class="num">Open Bugs</th>
+              <th class="num">Pass %</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Registration &amp; Login</td><td class="num">8</td><td class="num">8</td><td class="num">1 (KAN-5)</td><td class="num"><span class="pill pill-pass">100%</span></td></tr>
+            <tr><td>Policy Management</td><td class="num">8</td><td class="num">8</td><td class="num">0</td><td class="num"><span class="pill pill-pass">100%</span></td></tr>
+            <tr><td>Premium Calculation</td><td class="num">7</td><td class="num">7</td><td class="num">1 (KAN-6)</td><td class="num"><span class="pill pill-pass">100%</span></td></tr>
+            <tr><td>Claims Management</td><td class="num">10</td><td class="num">10</td><td class="num">1 (KAN-4)</td><td class="num"><span class="pill pill-pass">100%</span></td></tr>
+            <tr><td>Document Upload</td><td class="num">5</td><td class="num">5</td><td class="num">0</td><td class="num"><span class="pill pill-pass">100%</span></td></tr>
+            <tr><td>Payment &amp; Refund</td><td class="num">7</td><td class="num">7</td><td class="num">0</td><td class="num"><span class="pill pill-pass">100%</span></td></tr>
+            <tr><td>Admin Dashboard</td><td class="num">5</td><td class="num">5</td><td class="num">0</td><td class="num"><span class="pill pill-pass">100%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

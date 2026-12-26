@@ -1,0 +1,2 @@
+Bug ID,Summary,Module,Severity,Priority,Steps to Reproduce,Expected Result,Actual Result,Status,Evidence
+BUG_001,Example: Replace with genuine defect observed during UI/API testing,Premium Calculation,High,High,1. Select policy. 2. Calculate premium.,Correct premium displayed,Record actual observed behaviour,Open,Bug-Evidence/screenshot.png
