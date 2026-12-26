@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InsureTech — Protecting You Always</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- TOP INFO BAR -->
+  <div class="infobar">
+    <div class="infobar-left">
+      <span>100 InsureTech Plaza, Suite 400</span>
+      <span>support@insuretech.local</span>
+      <span>+1 (800) 555-0199</span>
+    </div>
+    <div class="infobar-right">
+      <span>24/7 Claims Support</span>
+    </div>
+  </div>
+
+  <!-- MAIN NAVBAR -->
+  <header class="topbar">
+    <a class="brand" href="#homeSection">
+      <span class="brand-mark">IT</span>
+      <div>
+        <h1>InsureTech</h1>
+        <p class="subtitle">Insurance &amp; Claims Portal</p>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#homeSection">Home</a>
+      <a href="#aboutSection">About Us</a>
+      <a href="#servicesSection">Services</a>
+      <a href="#authSection">Member Portal</a>
+    </nav>
+
+    <div id="guestControls">
+      <a id="navQuoteBtn" href="#authSection" class="btn btn-primary btn-sm">Get Quote &rarr;</a>
+    </div>
+
+    <div id="userControls" class="user-controls hidden">
+      <span id="dashboardTitle" class="badge badge-info">Dashboard</span>
+      <span id="userBadge" class="user-badge"></span>
+      <button id="logoutButton" class="btn btn-outline-dark btn-sm" type="button">Logout</button>
+    </div>
+  </header>
+
+  <!-- LANDING SECTIONS (Visible when logged out) -->
+  <div id="landingSections">
+    <section id="homeSection" class="hero">
+      <img class="hero-bg-img" src="/images/hero-family.svg" alt="Family protected by InsureTech" />
+      <div class="hero-inner">
+        <div>
+          <span class="pill-tag">We Are InsureTech</span>
+          <h2>Protecting You Always</h2>
+          <p>
+            Comprehensive health, auto, life, and property protection backed by transparent pricing,
+            instant premium quotes, and fast digital claim settlements.
+          </p>
+          <div class="hero-cta">
+            <a href="#servicesSection" class="btn btn-primary">Explore More &rarr;</a>
+            <a href="#authSection" class="btn btn-ghost">Sign In / Register</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-visual-grid">
+            <div class="mini-stat">
+              <strong>10M+</strong>
+              <span>Lives Protected</span>
+            </div>
+            <div class="mini-stat">
+              <strong>99.9%</strong>
+              <span>Claims Approved</span>
+            </div>
+            <div class="mini-stat">
+              <strong>22+</strong>
+              <span>Years Experience</span>
+            </div>
+            <div class="mini-stat">
+              <strong>24/7</strong>
+              <span>Digital Portal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="trust-inner">
+        <p class="trust-title">Unmatched service, unwavering commitment, always for you.</p>
+        <div class="trust-metrics">
+          <div class="trust-metric">
+            <strong>10M+</strong>
+            <span>Lives Protected</span>
+          </div>
+          <div class="trust-metric">
+            <strong>99.9%</strong>
+            <span>Claims Approved</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="aboutSection" class="section">
+      <div class="about-grid">
+        <div class="about-art">
+          <img src="/images/about-peace.svg" alt="Insurance peace of mind illustration" class="about-img" />
+        </div>
+        <div>
+          <span class="pill-tag light">About Us</span>
+          <h2 style="font-size:2rem;margin:0.5rem 0;color:var(--teal-950);">Because Your Peace Matters</h2>
+          <p class="muted">
+            We combine modern digital policy management with dedicated human claim review so you and your family
+            stay covered without paperwork delays.
+          </p>
+          <ul class="about-list">
+            <li>Comprehensive Protection</li>
+            <li>Customizable Plans &amp; Instant Quotes</li>
+            <li>Fast Claims &amp; Document Tracking</li>
+          </ul>
+          <div class="about-footer">
+            <a href="#authSection" class="btn btn-primary">Access Portal &rarr;</a>
+            <div class="exp-card">
+              <strong>22+</strong>
+              <span>Years Trusted Experience</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicesSection" class="section" style="padding-top:0;">
+      <div class="section-header">
+        <span class="pill-tag light">Our Services</span>
+        <h2>Reliable Insurance, Anytime, Anywhere</h2>
+        <p class="muted">Choose from flexible plans tailored to your health, vehicle, family, and home.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-img-wrap">
+            <img src="/images/service-health.svg" alt="Health Shield Plus" class="service-img" />
+          </div>
+          <div class="service-body">
+            <h3>Health Shield Plus</h3>
+            <p>Hospitalization, diagnostic testing, and emergency medical coverage with fast claim settlement.</p>
+            <a class="service-link" href="#authSection">Get Quote &rarr;</a>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-img-wrap">
+            <img src="/images/service-auto.svg" alt="Auto Protect" class="service-img" />
+          </div>
+          <div class="service-body">
+            <h3>Auto Protect</h3>
+            <p>Collision, theft, third-party liability, and 24/7 roadside assistance for complete peace of mind.</p>
+            <a class="service-link" href="#authSection">Get Quote &rarr;</a>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-img-wrap">
+            <img src="/images/service-life.svg" alt="Term Life Secure" class="service-img" />
+          </div>
+          <div class="service-body">
+            <h3>Term Life Secure</h3>
+            <p>Long-term financial protection for your loved ones with customizable coverage terms.</p>
+            <a class="service-link" href="#authSection">Get Quote &rarr;</a>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-img-wrap">
+            <img src="/images/service-home.svg" alt="Home Guard Standard" class="service-img" />
+          </div>
+          <div class="service-body">
+            <h3>Home Guard Standard</h3>
+            <p>Comprehensive protection against fire, natural disasters, and household content loss.</p>
+            <a class="service-link" href="#authSection">Get Quote &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="section-header" style="margin-bottom:1.5rem;">
+        <span class="pill-tag light">How It Works</span>
+        <h2>Insurance Made Easy</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">01</span>
+          <h3>Get a Quote</h3>
+          <p class="muted" style="margin:0;">Select a policy and calculate your personalized premium in seconds.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">02</span>
+          <h3>Customize &amp; Purchase</h3>
+          <p class="muted" style="margin:0;">Choose coverage, duration, and payment method with instant activation.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">03</span>
+          <h3>Stay Protected</h3>
+          <p class="muted" style="margin:0;">Submit claims, upload documents, and track settlements anytime.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <main class="container">
+    <div id="alertBanner" class="alert hidden" role="status" aria-live="polite"></div>
+
+    <!-- MODULE 1: USER MANAGEMENT (AUTH) -->
+    <section id="authSection">
+      <div class="section-header" style="margin-bottom:1.5rem;">
+        <span class="pill-tag light">Member Portal</span>
+        <h2>Sign In or Create Your Account</h2>
+        <p class="muted">Log in to calculate premiums, purchase policies, submit claims, and track payments.</p>
+      </div>
+
+      <div class="auth-grid">
+        <div class="card">
+          <h2>Customer / Admin Login</h2>
+          <p class="muted">Access your active policies, claims, and payment history.</p>
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" placeholder="test@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" placeholder="Enter password" required />
+            </div>
+            <button id="loginButton" class="btn btn-primary full-width" type="submit">Login</button>
+          </form>
+          <div class="demo-creds">
+            <strong>Quick Demo Credentials:</strong><br />
+            Customer: <code>test@example.com</code> / <code>TestPassword123</code><br />
+            Admin: <code>admin@insuretech.local</code> / <code>Admin@123</code>
+            <div class="demo-actions">
+              <button id="fillCustomerDemoBtn" class="btn btn-ghost btn-sm" type="button">Fill Customer</button>
+              <button id="fillAdminDemoBtn" class="btn btn-ghost btn-sm" type="button">Fill Admin</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>New Customer Registration</h2>
+          <p class="muted">Create a customer account to browse and purchase insurance policies.</p>
+          <form id="registerForm">
+            <div class="form-group">
+              <label for="regFullName">Full Name</label>
+              <input id="regFullName" name="fullName" type="text" placeholder="Jane Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="regEmail">Email Address</label>
+              <input id="regEmail" name="email" type="email" placeholder="jane@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="regPhone">Phone Number</label>
+              <input id="regPhone" name="phone" type="tel" placeholder="9876543210" />
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Password</label>
+              <input id="regPassword" name="password" type="password" placeholder="Minimum 6 characters" required />
+            </div>
+            <button id="registerButton" class="btn btn-secondary full-width" type="submit">Create Account</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN PORTAL (Modules 2-7) -->
+    <section id="appSection" class="hidden">
+      <nav class="tabs" aria-label="Portal Modules">
+        <button id="tabPolicies" class="tab active" data-tab="policiesTab" type="button">
+          Policies &amp; Calculator <span id="catalogCountBadge" class="tab-count">0</span>
+        </button>
+        <button id="tabMyPolicies" class="tab" data-tab="myPoliciesTab" type="button">
+          My Policies <span id="myPoliciesCountBadge" class="tab-count">0</span>
+        </button>
+        <button id="tabClaims" class="tab" data-tab="claimsTab" type="button">
+          Claims &amp; Documents <span id="claimsCountBadge" class="tab-count">0</span>
+        </button>
+        <button id="tabPayments" class="tab" data-tab="paymentsTab" type="button">
+          Payments &amp; Refunds <span id="paymentsCountBadge" class="tab-count">0</span>
+        </button>
+        <button id="tabAdmin" class="tab hidden" data-tab="adminTab" type="button">
+          Admin Dashboard
+        </button>
+      </nav>
+
+      <!-- MODULE 2 & 3: POLICIES & PREMIUM CALCULATOR -->
+      <div id="policiesTab" class="tab-panel">
+        <div class="two-col">
+          <div class="card">
+            <h2>Available Insurance Policies</h2>
+            <p class="muted">Select a plan to calculate your tailored premium or purchase.</p>
+            <div id="policyCatalogList" class="catalog-grid"></div>
+          </div>
+
+          <div class="card">
+            <h2>Premium Calculator &amp; Purchase</h2>
+            <p class="muted">Adjust age, tenure, coverage, and risk profile to preview pricing.</p>
+            <form id="premiumForm">
+              <div class="form-group">
+                <label for="calcPolicySelect">Select Policy</label>
+                <select id="calcPolicySelect" required></select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="calcAge">Customer Age (18–100)</label>
+                  <input id="calcAge" type="number" min="18" max="100" value="30" required />
+                </div>
+                <div class="form-group">
+                  <label for="calcDuration">Duration (Months)</label>
+                  <input id="calcDuration" type="number" min="6" max="60" value="12" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="calcCoverage">Coverage Amount ($)</label>
+                  <input id="calcCoverage" type="number" min="1000" step="1000" value="50000" required />
+                </div>
+                <div class="form-group">
+                  <label for="calcRisk">Risk Factor</label>
+                  <select id="calcRisk">
+                    <option value="LOW">LOW</option>
+                    <option value="MEDIUM">MEDIUM</option>
+                    <option value="HIGH">HIGH</option>
+                  </select>
+                </div>
+              </div>
+              <button id="calculatePremiumButton" class="btn btn-secondary full-width" type="submit">
+                Calculate Premium
+              </button>
+            </form>
+
+            <div id="premiumResultBox" class="result-box hidden">
+              <span>Estimated Premium</span>
+              <strong id="calculatedPremiumOutput">$0.00</strong>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="form-group">
+              <label for="paymentMethodSelect">Payment Method</label>
+              <select id="paymentMethodSelect">
+                <option value="CARD">Credit / Debit Card</option>
+                <option value="BANK_TRANSFER">Bank Transfer</option>
+                <option value="UPI">UPI</option>
+              </select>
+            </div>
+            <label class="checkbox-label">
+              <input id="simulatePaymentFailureCheckbox" type="checkbox" />
+              Simulate Payment Failure (for QA retry testing)
+            </label>
+            <button id="purchasePolicyButton" class="btn btn-primary full-width" type="button">
+              Purchase Selected Policy
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 2: MY POLICIES -->
+      <div id="myPoliciesTab" class="tab-panel hidden">
+        <div id="myPoliciesStats" class="stats-grid"></div>
+        <div class="card">
+          <h2>My Purchased Policies</h2>
+          <div class="table-wrap">
+            <table id="myPoliciesTable">
+              <thead>
+                <tr>
+                  <th>Policy #</th>
+                  <th>Policy Name</th>
+                  <th>Coverage</th>
+                  <th>Premium</th>
+                  <th>Status</th>
+                  <th>Valid Period</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 4 & 5: CLAIMS & DOCUMENT UPLOAD -->
+      <div id="claimsTab" class="tab-panel hidden">
+        <div id="claimsStats" class="stats-grid"></div>
+        <div class="two-col">
+          <div class="card">
+            <h2>Submit New Claim</h2>
+            <form id="claimForm">
+              <div class="form-group">
+                <label for="claimPolicySelect">Select Policy</label>
+                <select id="claimPolicySelect" required></select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="claimIncidentDate">Incident Date</label>
+                  <input id="claimIncidentDate" type="date" required />
+                </div>
+                <div class="form-group">
+                  <label for="claimAmount">Claim Amount ($)</label>
+                  <input id="claimAmount" type="number" min="1" step="0.01" placeholder="500.00" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="claimDescription">Incident Description</label>
+                <textarea id="claimDescription" rows="3" placeholder="Describe the incident..." required></textarea>
+              </div>
+              <button id="submitClaimButton" class="btn btn-primary full-width" type="submit">Submit Claim</button>
+            </form>
+
+            <hr class="divider" />
+
+            <h3>Upload Claim Document</h3>
+            <form id="documentForm">
+              <div class="form-group">
+                <label for="docClaimSelect">Select Claim</label>
+                <select id="docClaimSelect" required></select>
+              </div>
+              <div class="form-group">
+                <label for="docFileInput">Document (.pdf, .png, .jpg, .txt, .docx)</label>
+                <input id="docFileInput" type="file" required />
+              </div>
+              <button id="uploadDocumentButton" class="btn btn-secondary full-width" type="submit">
+                Upload Document
+              </button>
+            </form>
+            <div id="claimDocumentsList" class="doc-list">Select a claim to view uploaded documents.</div>
+          </div>
+
+          <div class="card">
+            <h2>My Claims</h2>
+            <div class="table-wrap">
+              <table id="claimsTable">
+                <thead>
+                  <tr>
+                    <th>Claim #</th>
+                    <th>Policy</th>
+                    <th>Incident Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 6: PAYMENTS & REFUNDS -->
+      <div id="paymentsTab" class="tab-panel hidden">
+        <div id="paymentsStats" class="stats-grid"></div>
+        <div class="card">
+          <h2>Payments &amp; Transaction History</h2>
+          <div class="table-wrap">
+            <table id="paymentsTable">
+              <thead>
+                <tr>
+                  <th>Transaction Ref</th>
+                  <th>Type</th>
+                  <th>Method</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 7: ADMIN DASHBOARD -->
+      <div id="adminTab" class="tab-panel hidden">
+        <div id="adminStatsGrid" class="stats-grid"></div>
+
+        <div class="two-col">
+          <div class="card">
+            <h2>Create Catalog Policy</h2>
+            <form id="adminPolicyForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="adminNewPolicyCode">Policy Code</label>
+                  <input id="adminNewPolicyCode" type="text" placeholder="POL-TRVL-01" required />
+                </div>
+                <div class="form-group">
+                  <label for="adminNewPolicyCategory">Category</label>
+                  <input id="adminNewPolicyCategory" type="text" placeholder="Travel" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="adminNewPolicyName">Policy Name</label>
+                <input id="adminNewPolicyName" type="text" placeholder="Global Travel Guard" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="adminNewPolicyPremium">Base Premium ($)</label>
+                  <input id="adminNewPolicyPremium" type="number" min="10" step="1" value="150" required />
+                </div>
+                <div class="form-group">
+                  <label for="adminNewPolicyCoverage">Coverage ($)</label>
+                  <input id="adminNewPolicyCoverage" type="number" min="1000" step="1000" value="30000" required />
+                </div>
+              </div>
+              <button id="adminCreatePolicyButton" class="btn btn-primary full-width" type="submit">
+                Add Policy to Catalog
+              </button>
+            </form>
+
+            <h3 style="margin-top: 1.5rem;">Catalog Policies</h3>
+            <div class="table-wrap">
+              <table id="adminCatalogTable">
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Premium</th>
+                    <th>Active</th>
+                    <th>Toggle</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Review Customer Claims</h2>
+            <div class="table-wrap">
+              <table id="adminClaimsTable">
+                <thead>
+                  <tr>
+                    <th>Claim #</th>
+                    <th>Customer</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Review</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.35rem;">
+          <h2>Customer Applied Policies</h2>
+          <p class="muted">All policies purchased or applied for by customers.</p>
+          <div class="table-wrap">
+            <table id="adminCustomerPoliciesTable">
+              <thead>
+                <tr>
+                  <th>Policy #</th>
+                  <th>Customer</th>
+                  <th>Policy Name</th>
+                  <th>Coverage</th>
+                  <th>Premium</th>
+                  <th>Status</th>
+                  <th>Valid Period</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>InsureTech</strong> — Insurance Policy &amp; Claims Management Demo
+      </div>
+      <div>Local QA Automation &amp; Testing Application</div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

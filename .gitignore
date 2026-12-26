@@ -16,3 +16,8 @@ Automation/target/
 .DS_Store
 Thumbs.db
 *.log
+
+# Local demo app runtime data
+insuretech-app/data/*.db
+insuretech-app/uploads/*
+!insuretech-app/uploads/.gitkeep

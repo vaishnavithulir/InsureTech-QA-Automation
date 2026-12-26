@@ -1,0 +1,10 @@
+{
+  "name": "insuretech-demo-app",
+  "version": "1.0.0",
+  "description": "Local InsureTech Insurance Policy & Claims Management Demo Application for QA Automation",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "reset-db": "node -e \"const fs=require('fs'); const p='./data/insuretech.db'; if(fs.existsSync(p)) fs.unlinkSync(p); require('./src/db').initDb(); console.log('Database reset and seeded.');\""
+  }
+}

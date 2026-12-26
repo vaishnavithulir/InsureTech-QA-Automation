@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Family protected under coastal sunset">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b3d46"/>
+      <stop offset="55%" stop-color="#2c7b86"/>
+      <stop offset="100%" stop-color="#a8d5da"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b6874"/>
+      <stop offset="100%" stop-color="#0b3d46"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="72%" cy="28%" r="28%">
+      <stop offset="0%" stop-color="#fff4d6" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#ffd599" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffd599" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#sky)"/>
+  <rect width="800" height="520" fill="url(#sun)"/>
+  <circle cx="575" cy="145" r="52" fill="#fff6df" opacity="0.9"/>
+  <path d="M0 330 Q200 300 400 330 T800 325 L800 520 L0 520 Z" fill="url(#sea)"/>
+  <path d="M0 365 Q210 345 420 368 T800 360 L800 520 L0 520 Z" fill="#134e59" opacity="0.65"/>
+  <path d="M0 415 Q260 390 520 415 T800 405 L800 520 L0 520 Z" fill="#e6d6bd"/>
+  <path d="M0 432 Q260 408 520 432 T800 422 L800 520 L0 520 Z" fill="#f3e7d3"/>
+  <!-- Protective Canopy Arc -->
+  <path d="M350 285 C390 165 610 165 650 285" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="8 8" opacity="0.6"/>
+  <!-- Family Silhouettes -->
+  <g fill="#082b32">
+    <!-- Father -->
+    <circle cx="445" cy="245" r="22"/>
+    <path d="M418 274 C418 265 472 265 472 274 L482 355 L463 355 L457 422 L439 422 L437 355 L427 422 L409 422 L416 355 Z"/>
+    <!-- Child -->
+    <circle cx="505" cy="285" r="17"/>
+    <path d="M486 307 C486 300 524 300 524 307 L529 362 L516 362 L513 418 L499 418 L497 362 L491 418 L478 418 L483 362 Z"/>
+    <!-- Mother -->
+    <circle cx="565" cy="252" r="21"/>
+    <path d="M540 279 C540 270 590 270 590 279 L604 375 L580 375 L574 422 L557 422 L555 375 L546 422 L529 422 L536 375 Z"/>
+  </g>
+  <!-- Connected Hands -->
+  <path d="M466 305 L490 318 M521 318 L544 308" stroke="#082b32" stroke-width="9" stroke-linecap="round"/>
+</svg>
